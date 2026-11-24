@@ -1,1 +1,11 @@
 .DS_Store
+
+# Secrets — never commit credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!*.pub
+credentials.json
+service.json
