@@ -475,6 +475,464 @@
     transform: translateY(-1px);
   }
 </style>
+
+<style id="edvc-animations">
+  /* Prevent momentary horizontal scrollbar during slide translateX transitions */
+  .slide {
+    overflow-x: clip;
+  }
+
+  /* Directional slide transition variables */
+  html[dir="rtl"] {
+    --ed-enter-next: -20px;
+    --ed-enter-prev: 20px;
+  }
+  html[dir="ltr"] {
+    --ed-enter-next: 20px;
+    --ed-enter-prev: -20px;
+  }
+
+  @keyframes edSlideCardNext {
+    from {
+      opacity: 0;
+      transform: translateX(var(--ed-enter-next, -20px));
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes edSlideCardPrev {
+    from {
+      opacity: 0;
+      transform: translateX(var(--ed-enter-prev, 20px));
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes edFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes edZoomIn {
+    from {
+      opacity: 0;
+      transform: scale(0.965);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes edUrgentPulse {
+    0%, 100% {
+      box-shadow: 0 8px 28px rgba(220, 38, 38, 0.08);
+    }
+    50% {
+      box-shadow: 0 10px 32px rgba(220, 38, 38, 0.17);
+    }
+  }
+
+  /* Active slide entrance */
+  .slide.active.anim-next .slide-card {
+    animation: edSlideCardNext 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .slide.active.anim-prev .slide-card {
+    animation: edSlideCardPrev 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Logical progressive stagger inside active slide */
+  .slide.active .rev-content h2,
+  .slide.active .field-content h2,
+  .slide.active .qr-slide-title {
+    animation: edFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  }
+
+  /* Slide 1 (Cover) choreography */
+  #slide-1.active .official-logos { animation: edFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+  #slide-1.active .rev-kicker     { animation: edFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) 55ms both; }
+  #slide-1.active h1              { animation: edFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 105ms both; }
+  #slide-1.active .rev-intro      { animation: edFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+  #slide-1.active .presenter      { animation: edFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 215ms both; }
+  #slide-1.active .rev-cover figure { animation: edZoomIn 460ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+
+  /* Visuals & Video frames */
+  .slide.active .rev-visual,
+  .slide.active .request-video {
+    animation: edZoomIn 440ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+  }
+
+  /* Staggered list lines and structured rows */
+  .slide.active .rev-line,
+  .slide.active .rev-row {
+    animation: edFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .slide.active .rev-line:nth-child(1), .slide.active .rev-row:nth-child(1) { animation-delay: 85ms; }
+  .slide.active .rev-line:nth-child(2), .slide.active .rev-row:nth-child(2) { animation-delay: 140ms; }
+  .slide.active .rev-line:nth-child(3), .slide.active .rev-row:nth-child(3) { animation-delay: 195ms; }
+  .slide.active .rev-line:nth-child(4) { animation-delay: 250ms; }
+  .slide.active .rev-line:nth-child(5) { animation-delay: 305ms; }
+  .slide.active .rev-line:nth-child(6) { animation-delay: 360ms; }
+  .slide.active .rev-line:nth-child(7) { animation-delay: 415ms; }
+
+  /* Slide 2 official video CTA */
+  #slide-2.active .official-video-launch {
+    animation: edFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 270ms both;
+  }
+
+  /* Slide 8 calm medical urgency accent */
+  #slide-8.active .rev-content {
+    animation: edUrgentPulse 3.4s ease-in-out 0.6s infinite;
+  }
+
+  /* Slide 9 triage cascade: Green -> Amber -> Red -> Note */
+  #slide-9.active .field-card {
+    animation: edFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  #slide-9.active .field-card:nth-child(1) { animation-delay: 90ms; }
+  #slide-9.active .field-card:nth-child(2) { animation-delay: 175ms; }
+  #slide-9.active .field-card:nth-child(3) { animation-delay: 260ms; }
+  #slide-9.active .field-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(20, 58, 44, 0.12);
+  }
+  #slide-9.active .field-note {
+    animation: edFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+  }
+
+  /* Slide 11 QR Download choreography */
+  #slide-11.active .qr-slide-lead { animation: edFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) 95ms both; }
+  #slide-11.active .qr-code       { animation: edZoomIn 440ms cubic-bezier(0.22, 1, 0.36, 1) 145ms both; }
+  #slide-11.active .qr-note,
+  #slide-11.active .qr-stores     { animation: edFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 215ms both; }
+  .qr-store {
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+  .qr-store:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(11, 74, 62, 0.22);
+  }
+
+  /* Slide 12 Closing choreography */
+  #slide-12.active .closing-name { animation: edFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 95ms both; }
+  #slide-12.active .closing-lead { animation: edFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+  #slide-12.active .closing-sub  { animation: edFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 225ms both; }
+  #slide-12.active .doctor-image { animation: edZoomIn 460ms cubic-bezier(0.22, 1, 0.36, 1) 115ms both; }
+
+  /* Progress bar anchored to reading start & smooth width animation */
+  #progressBar {
+    left: auto;
+    inset-inline-start: 0;
+    background: linear-gradient(90deg, #047857, #d97706);
+    transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Interactive controls & modals polish */
+  .ppt-controls button {
+    transition: background-color 180ms ease, transform 140ms ease, opacity 180ms ease;
+  }
+  .ppt-controls button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .ppt-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  #tocModal:not(.hidden) > div,
+  #notesPinModal:not(.hidden) .pin-card,
+  #presenterNotesDrawer:not(.hidden),
+  #official-video-dialog[open] {
+    animation: edZoomIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media print {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .slide .slide-card, .slide .rev-line, .slide .rev-row, .slide .field-card {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<style id="color-visual-polish">
+  /* 1. Executive Master Header: restore rich MNGHA gradient + crisp gold trim + styled icon & pills */
+  html[dir="rtl"] .ppt-master-header {
+    background: linear-gradient(270deg, #064e3b 0%, #0b5d47 60%, #047857 100%);
+  }
+  html[dir="ltr"] .ppt-master-header {
+    background: linear-gradient(90deg, #064e3b 0%, #0b5d47 60%, #047857 100%);
+  }
+  .ppt-master-header {
+    border-bottom: 3px solid #d97706;
+    box-shadow: 0 3px 12px rgba(6, 78, 59, 0.18);
+  }
+  /* Fix unstyled Tailwind classes inside header */
+  .ppt-master-header .w-9.h-9 {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  }
+  .ppt-master-header .text-emerald-200 {
+    color: #a7f3d0;
+    font-size: 12.5px !important;
+    margin-top: 2px;
+  }
+  /* Header right/left pills (Track badge + Slide X of 12 badge) */
+  .ppt-master-header span.rounded-full {
+    font-size: 12px !important;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fde68a;
+    letter-spacing: 0.01em;
+  }
+  .ppt-master-header span.rounded-lg {
+    font-size: 12.5px !important;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: rgba(2, 44, 34, 0.68);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #6ee7b7;
+  }
+  /* Color-coded header track pills for Slides 6, 7, 8 */
+  #slide-6 .ppt-master-header span.rounded-full {
+    background: rgba(22, 163, 74, 0.28);
+    border-color: rgba(134, 239, 172, 0.55);
+    color: #dcfce7;
+  }
+  #slide-7 .ppt-master-header span.rounded-full {
+    background: rgba(217, 119, 6, 0.34);
+    border-color: rgba(253, 224, 71, 0.6);
+    color: #fef3c7;
+  }
+  #slide-8 .ppt-master-header span.rounded-full {
+    background: rgba(220, 38, 38, 0.38);
+    border-color: rgba(252, 165, 165, 0.65);
+    color: #fee2e2;
+  }
+
+  /* 2. Replace thick partial borders with razor-clean inset stripes (eliminates rounded-corner horn artifacts!) */
+  html[dir="rtl"] { --ed-stripe-dir: -6px; }
+  html[dir="ltr"] { --ed-stripe-dir: 6px; }
+
+  #slide-1 .rev-content {
+    border: 1px solid #cfe0d6;
+    box-shadow: inset 0 5px 0 #0e5948, 0 12px 34px rgba(14, 89, 72, 0.08);
+  }
+  #slide-2 .rev-content,
+  #slide-3 .rev-content,
+  #slide-4 .rev-content,
+  #slide-5 .rev-content,
+  #slide-10 .rev-content {
+    border: 1px solid #cfe0d6;
+    box-shadow: inset var(--ed-stripe-dir, -6px) 0 0 #0e5948, 0 8px 28px rgba(14, 89, 72, 0.07);
+  }
+  #slide-6 .rev-content {
+    border: 1px solid #bbf7d0;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+    box-shadow: inset var(--ed-stripe-dir, -6px) 0 0 #15803d, 0 8px 28px rgba(21, 128, 61, 0.08);
+  }
+  #slide-7 .rev-content {
+    border: 1px solid #fde68a;
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    box-shadow: inset var(--ed-stripe-dir, -6px) 0 0 #d97706, 0 8px 28px rgba(217, 119, 6, 0.08);
+  }
+  #slide-8 .rev-content {
+    border: 1px solid #fecaca;
+    background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+    box-shadow: inset var(--ed-stripe-dir, -6px) 0 0 #dc2626, 0 8px 28px rgba(220, 38, 38, 0.09);
+  }
+  #slide-9 .field-card {
+    border: 1px solid #d5e6dc;
+  }
+  #slide-9 .field-card.green {
+    border-color: #bbf7d0;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 35%);
+    box-shadow: inset 0 5px 0 #15803d, 0 6px 20px rgba(21, 128, 61, 0.06);
+  }
+  #slide-9 .field-card.green h3 { color: #166534; }
+  #slide-9 .field-card.amber {
+    border-color: #fde68a;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%);
+    box-shadow: inset 0 5px 0 #d97706, 0 6px 20px rgba(217, 119, 6, 0.06);
+  }
+  #slide-9 .field-card.amber h3 { color: #b45309; }
+  #slide-9 .field-card.red {
+    border-color: #fecaca;
+    background: linear-gradient(180deg, #fef2f2 0%, #ffffff 35%);
+    box-shadow: inset 0 5px 0 #dc2626, 0 6px 20px rgba(220, 38, 38, 0.07);
+  }
+  #slide-9 .field-card.red h3 { color: #b91c1c; }
+  #slide-9 .field-note {
+    border: 1px solid #cfe0d6;
+    background: #ffffff;
+    box-shadow: inset var(--ed-stripe-dir, -6px) 0 0 #0e5948, 0 4px 14px rgba(14, 89, 72, 0.05);
+    color: #24493d;
+  }
+
+  #slide-11 .rev-content {
+    border: 1px solid #e5d8b8;
+    background: linear-gradient(180deg, #fffdf7 0%, #ffffff 40%);
+    box-shadow: inset 0 5px 0 #d97706, 0 10px 30px rgba(14, 89, 72, 0.08);
+  }
+  #slide-12 .rev-content {
+    border: 1px solid #cfe0d6;
+    box-shadow: inset 0 -5px 0 #d97706, 0 12px 34px rgba(14, 89, 72, 0.08);
+  }
+
+  /* Update Slide 8 gentle pulse to preserve the crisp inset red stripe */
+  @keyframes edUrgentPulse {
+    0%, 100% {
+      box-shadow: inset var(--ed-stripe-dir, -6px) 0 0 #dc2626, 0 8px 28px rgba(220, 38, 38, 0.08);
+    }
+    50% {
+      box-shadow: inset var(--ed-stripe-dir, -6px) 0 0 #dc2626, 0 10px 32px rgba(220, 38, 38, 0.18);
+    }
+  }
+
+  /* 3. Scannable visual markers for Slide 4 (checkmarks) and Slides 6, 7, 8 (color-coded track dots) */
+  #slide-4 .rev-line,
+  #slide-6 .rev-line,
+  #slide-7 .rev-line,
+  #slide-8 .rev-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  #slide-4 .rev-line::before {
+    content: "✓";
+    flex: 0 0 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e6f4ee;
+    color: #0e5948;
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+    border: 1px solid #b7dccb;
+  }
+  #slide-6 .rev-line::before,
+  #slide-7 .rev-line::before,
+  #slide-8 .rev-line::before {
+    content: "";
+    flex: 0 0 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 10px;
+  }
+  #slide-6 .rev-line::before {
+    background: #16a34a;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+  }
+  #slide-7 .rev-line::before {
+    background: #d97706;
+    box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+  }
+  #slide-8 .rev-line::before {
+    background: #dc2626;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
+  }
+  /* Slide 8 final 997 callout: crisp urgent banner row */
+  #slide-8 .rev-danger .rev-line:last-child {
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin-top: 6px;
+  }
+  #slide-8 .rev-danger .rev-line:last-child::before {
+    content: "!";
+    flex: 0 0 22px;
+    height: 22px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    box-shadow: none;
+  }
+  #slide-8 .rev-danger .rev-line:last-child .rev-hl-danger {
+    background: none;
+    padding: 0;
+    color: #991b1b;
+  }
+
+  /* 4. Slide 5 & Slide 10 structured row polish */
+  #slide-5 .rev-row,
+  #slide-10 .rev-row {
+    padding: 13px 12px;
+    border-radius: 10px;
+    transition: background-color 180ms ease;
+  }
+  #slide-5 .rev-row:hover,
+  #slide-10 .rev-row:hover {
+    background-color: #f3f9f5;
+  }
+  #slide-5 .rev-row h3,
+  #slide-10 .rev-row h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #slide-5 .rev-row p,
+  #slide-10 .rev-row p {
+    margin: 0;
+  }
+
+  /* 5. Slide 1 cover figure & Slide 2 button polish */
+  #slide-1 .rev-cover figure {
+    border: 1px solid #d5e6dc;
+    box-shadow: 0 8px 22px rgba(14, 89, 72, 0.09);
+  }
+  #slide-2 .official-video-launch button {
+    background: linear-gradient(135deg, #065f46 0%, #0e5948 100%);
+    border: 1px solid #064e3b;
+  }
+  .rev-visual {
+    border: 1px solid #d5e6dc;
+  }
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
 
@@ -1355,13 +1813,18 @@
     const SPEAKER_NOTES_AR = ["رحب بالحضور وقدم موضوع اللقاء: معرفة الوقت المناسب لطلب الاستشارة أو الفحص الحضوري أو الإسعاف.","ساعات الخدمة من العاشرة صباحًا إلى السادسة مساءً، وخارجها يمكن الاتصال على 937؛ الحالات الطارئة لا تنتظر التطبيق، اتصل بـ 997.","خطوات الطلب مأخوذة من صفحة الخدمة. تحقق من مسميات التطبيق الحالية قبل العرض.","ذكر الحضور بأن تدهور الأعراض أثناء الانتظار يغير مسار الرعاية.","تعتمد الوصفات على الحاجة الطبية وسياسات المنشأة.","الأمثلة مشروطة باستقرار الأعراض ولا تغني عن التقييم الطبي عند الشك.","القيء المستمر وقلة البول يستدعيان تقييماً حضورياً عاجلاً؛ قد تحتاج الحالات الشديدة إلى الطوارئ فوراً.","عند ظهور علامة خطر، اطلب المساعدة الفورية وفق البروتوكولات المحددة أو اتصل بـ 997، ولا تقد السيارة بنفسك. اتبع إرشادات مركز البلاغات.","اشرح أن إجراءات الوحدة لا تؤخر طلب الإسعاف عند ظهور علامات خطر.","بيّن أن وجود ملف طبي ساري شرط منشور، وأن التابعين وتوقيت استجابة الطبيب يحتاجان للتحقق من الإتاحة الفعلية في التطبيق.","انتقل إلى شريحة «حمّل تطبيق ملفي»، واطلب من الحضور مسح رمز الاستجابة السريعة (QR) بكاميرا الجوال لتحميل التطبيق، أو البحث عنه في المتجر باسم «ملفي».","اشكر الحضور. مقدّم العرض د. عبدالرحمن الزهراني، ومقدّم الخدمة د. سمحان."];
     const SPEAKER_NOTES_EN = ["Welcome the audience and introduce the care pathways.","Service hours are 10 AM to 6 PM; outside these hours call 937. Emergencies must not wait for the app: call 997.","The request steps are drawn from the official service page; check current labels before presenting.","Worsening symptoms during the wait may change the recommended pathway.","Prescriptions depend on clinical need and facility policy.","These examples assume stable symptoms. Seek medical guidance when unsure.","Persistent vomiting and reduced urine need urgent assessment; severe deterioration may require emergency care.","For warning signs, request immediate help per protocols or call 997, then follow dispatch instructions. Do not drive yourself.","Explain that unit procedures do not delay emergency help.","Explain the published active-record requirement and avoid promising a response time or eligibility for all dependents.","Advance to the “Download the Malafi App” slide and invite the audience to scan the QR code with their phone camera to install the app, or search “Malafi” in their app store.","Thank the audience. Presentation by Dr. Abdulrahman Alzahrani; service provider Dr. Samhan."];
 
-    function updateSlideVisibility() {
+    function updateSlideVisibility(direction = 'next') {
       for (let i = 1; i <= totalSlides; i++) {
         const slide = document.getElementById('slide-' + i);
         if (slide) {
+          slide.classList.remove('anim-next', 'anim-prev');
           if (i === currentSlide + 1) {
             slide.classList.remove('hidden');
             slide.classList.add('active');
+            if (direction === 'next' || direction === 'prev') {
+              void slide.offsetWidth;
+              slide.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+            }
           } else {
             slide.classList.add('hidden');
             slide.classList.remove('active');
@@ -1376,6 +1839,11 @@
           ? `شريحة ${currentSlide + 1} من ${totalSlides}` 
           : `Slide ${currentSlide + 1} of ${totalSlides}`;
       }
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      if (prevBtn) prevBtn.disabled = (currentSlide === 0);
+      if (nextBtn) nextBtn.disabled = (currentSlide === totalSlides - 1);
 
       const progressBar = document.getElementById('progressBar');
       if (progressBar) {
@@ -1397,8 +1865,9 @@
 
     function goToSlide(index) {
       if (index >= 0 && index < totalSlides) {
+        const dir = index < currentSlide ? 'prev' : 'next';
         currentSlide = index;
-        updateSlideVisibility();
+        updateSlideVisibility(dir);
         closeTOC();
       }
     }
@@ -1406,14 +1875,14 @@
     function nextSlide() {
       if (currentSlide < totalSlides - 1) {
         currentSlide++;
-        updateSlideVisibility();
+        updateSlideVisibility('next');
       }
     }
 
     function prevSlide() {
       if (currentSlide > 0) {
         currentSlide--;
-        updateSlideVisibility();
+        updateSlideVisibility('prev');
       }
     }
 
@@ -1453,7 +1922,7 @@
         videoInner.style.direction = (currentLang === 'ar') ? 'rtl' : 'ltr';
       }
 
-      updateSlideVisibility();
+      updateSlideVisibility('lang');
     }
 
     function togglePresenterNotes() {
