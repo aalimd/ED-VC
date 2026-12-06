@@ -1,5 +1,8 @@
 .DS_Store
 
+# Local editor backups
+*.backup.html
+
 # Secrets — never commit credentials
 .env
 .env.*

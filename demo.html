@@ -933,8 +933,550 @@
     border: 1px solid #d5e6dc;
   }
 </style>
+
+<style id="no-float-grid-fix">
+  /* 1. Eliminate ALL floats on .rev-visual so divider lines NEVER cross or pass behind any image */
+  .rev-visual {
+    float: none !important;
+    margin: 0 !important;
+  }
+
+  /* 2. Slide 2 & Slide 8: dedicated CSS Grid columns (text column + image column) on desktop */
+  @media (min-width: 801px) {
+    #slide-2 .rev-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      grid-template-areas:
+        "heading picture"
+        "list picture";
+      column-gap: clamp(22px, 3vw, 44px);
+      align-items: center;
+      align-content: center;
+    }
+    #slide-2 .rev-content:after,
+    #slide-8 .rev-content:after {
+      content: none !important;
+    }
+    #slide-2 .rev-content h2 {
+      grid-area: heading;
+      align-self: end;
+      margin-bottom: 14px;
+    }
+    #slide-2 .rev-content .rev-list {
+      grid-area: list;
+      align-self: start;
+      min-width: 0;
+    }
+    #slide-2 .rev-content .rev-visual {
+      grid-area: picture;
+      width: 100%;
+      max-width: 440px;
+      justify-self: center;
+      align-self: center;
+    }
+    #slide-2 .rev-content .rev-visual img {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: cover;
+    }
+    #slide-2 .rev-line {
+      font-size: clamp(15.5px, 1.35vw, 19px);
+      padding: 9px 4px;
+      line-height: 1.55;
+    }
+  }
+
+  /* 3. Mobile / narrow screens (<= 800px): clean vertical stack with Heading -> Image -> List */
+  @media (max-width: 800px) {
+    #slide-2 .rev-content,
+    #slide-8 .rev-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    #slide-2 .rev-content {
+      grid-template-areas:
+        "heading"
+        "picture"
+        "list";
+    }
+    #slide-8 .rev-content {
+      grid-template-areas:
+        "heading"
+        "picture"
+        "signs";
+    }
+    #slide-2 .rev-content:after,
+    #slide-8 .rev-content:after {
+      content: none !important;
+    }
+    #slide-2 .rev-content h2,
+    #slide-8 .rev-content h2 {
+      grid-area: heading;
+      margin-bottom: 0;
+    }
+    #slide-2 .rev-content .rev-visual,
+    #slide-8 .rev-content .rev-visual {
+      grid-area: picture;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto !important;
+    }
+    #slide-2 .rev-content .rev-visual img,
+    #slide-8 .rev-content .rev-visual img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+    }
+    #slide-2 .rev-content .rev-list {
+      grid-area: list;
+      min-width: 0;
+    }
+    #slide-8 .rev-content .rev-list {
+      grid-area: signs;
+      min-width: 0;
+    }
+  }
+
+  /* 4. Razor-clean card accent stripes (clipped via overflow:hidden so zero rounded-corner notches) */
+  #slide-1 .rev-content,
+  #slide-2 .rev-content,
+  #slide-3 .rev-content,
+  #slide-4 .rev-content,
+  #slide-5 .rev-content,
+  #slide-6 .rev-content,
+  #slide-7 .rev-content,
+  #slide-8 .rev-content,
+  #slide-10 .rev-content,
+  #slide-11 .rev-content,
+  #slide-12 .rev-content,
+  #slide-9 .field-card,
+  #slide-9 .field-note {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Reset inset box-shadow stripes; keep crisp outer shadows only */
+  #slide-1 .rev-content,
+  #slide-12 .rev-content {
+    box-shadow: 0 12px 34px rgba(14, 89, 72, 0.08);
+  }
+  #slide-2 .rev-content,
+  #slide-3 .rev-content,
+  #slide-4 .rev-content,
+  #slide-5 .rev-content,
+  #slide-10 .rev-content {
+    box-shadow: 0 8px 28px rgba(14, 89, 72, 0.07);
+  }
+  #slide-6 .rev-content {
+    box-shadow: 0 8px 28px rgba(21, 128, 61, 0.08);
+  }
+  #slide-7 .rev-content {
+    box-shadow: 0 8px 28px rgba(217, 119, 6, 0.08);
+  }
+  #slide-8 .rev-content {
+    box-shadow: 0 8px 28px rgba(220, 38, 38, 0.09);
+  }
+  #slide-9 .field-card.green { box-shadow: 0 6px 20px rgba(21, 128, 61, 0.06); border-top: 1px solid #bbf7d0 !important; }
+  #slide-9 .field-card.amber { box-shadow: 0 6px 20px rgba(217, 119, 6, 0.06); border-top: 1px solid #fde68a !important; }
+  #slide-9 .field-card.red   { box-shadow: 0 6px 20px rgba(220, 38, 38, 0.07); border-top: 1px solid #fecaca !important; }
+  #slide-9 .field-note       { box-shadow: 0 4px 14px rgba(14, 89, 72, 0.05); }
+  #slide-11 .rev-content     { box-shadow: 0 10px 30px rgba(14, 89, 72, 0.08); }
+
+  @keyframes edUrgentPulse {
+    0%, 100% { box-shadow: 0 8px 28px rgba(220, 38, 38, 0.08); }
+    50%      { box-shadow: 0 10px 32px rgba(220, 38, 38, 0.18); }
+  }
+
+  /* Clean ::before accent stripes clipped cleanly to card corners */
+  #slide-1 .rev-content::before,
+  #slide-11 .rev-content::before,
+  #slide-9 .field-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    pointer-events: none;
+  }
+  #slide-1 .rev-content::before { background: #0e5948; }
+  #slide-11 .rev-content::before { background: #d97706; }
+  #slide-9 .field-card.green::before { background: #15803d; }
+  #slide-9 .field-card.amber::before { background: #d97706; }
+  #slide-9 .field-card.red::before   { background: #dc2626; }
+
+  #slide-12 .rev-content::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: #d97706;
+    pointer-events: none;
+  }
+
+  #slide-2 .rev-content::before,
+  #slide-3 .rev-content::before,
+  #slide-4 .rev-content::before,
+  #slide-5 .rev-content::before,
+  #slide-6 .rev-content::before,
+  #slide-7 .rev-content::before,
+  #slide-8 .rev-content::before,
+  #slide-10 .rev-content::before,
+  #slide-9 .field-note::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 6px;
+    pointer-events: none;
+  }
+  #slide-2 .rev-content::before,
+  #slide-3 .rev-content::before,
+  #slide-4 .rev-content::before,
+  #slide-5 .rev-content::before,
+  #slide-10 .rev-content::before,
+  #slide-9 .field-note::before { background: #0e5948; }
+  #slide-6 .rev-content::before { background: #15803d; }
+  #slide-7 .rev-content::before { background: #d97706; }
+  #slide-8 .rev-content::before { background: #dc2626; }
+
+  @media (min-width: 801px) and (max-width: 1020px) {
+    #slide-3 .slide-card {
+      gap: 1.25rem;
+    }
+    #slide-3 .request-video {
+      flex: 0 0 38%;
+      max-width: 340px;
+    }
+    #slide-3 .rev-content {
+      padding: 16px 22px;
+    }
+    #slide-3 .rev-line {
+      font-size: 15px;
+      padding: 7px 4px;
+    }
+  }
+</style>
+
+<style id="deck-lock-styles">
+  /* Hide entire presentation until unlocked with presentation password (2017) */
+  body.deck-locked .ppt-controls,
+  body.deck-locked #presentation-container,
+  body.deck-locked #progressBar,
+  body.deck-locked #tocModal,
+  body.deck-locked #presenterNotesDrawer,
+  body.deck-locked #notesPinModal {
+    display: none !important;
+  }
+
+  @media print {
+    body.deck-locked * {
+      display: none !important;
+    }
+  }
+
+  #deckLockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(217, 119, 6, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 82% 84%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+      linear-gradient(145deg, #022c22 0%, #064e3b 52%, #04392c 100%);
+    overflow-y: auto;
+    transition: opacity 240ms ease, visibility 240ms ease;
+  }
+
+  #deckLockScreen.lock-leaving {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #deckLockScreen.hidden {
+    display: none !important;
+  }
+
+  .deck-lock-card {
+    width: min(470px, 100%);
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(6, 78, 59, 0.15);
+    overflow: hidden;
+    position: relative;
+    animation: edZoomIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .deck-lock-card::before {
+    content: "";
+    display: block;
+    height: 6px;
+    background: linear-gradient(90deg, #064e3b 0%, #0e5948 55%, #d97706 100%);
+  }
+
+  .deck-lock-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px 12px;
+    background: #f5f9f6;
+    border-bottom: 1px solid #dce8e0;
+  }
+
+  .lock-logos {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+  }
+
+  .lock-logos img {
+    height: 48px;
+    width: auto;
+    max-width: 76px;
+    object-fit: contain;
+  }
+
+  .lock-logos img + img {
+    padding-inline-start: 12px;
+    border-inline-start: 1px solid #c7dad0;
+  }
+
+  .lock-lang-btn {
+    border: 1px solid #b9d2c4;
+    background: #ffffff;
+    color: #0e5948;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease;
+    flex-shrink: 0;
+  }
+
+  .lock-lang-btn:hover {
+    background: #e6f4ee;
+    border-color: #0e5948;
+  }
+
+  .deck-lock-body {
+    padding: 26px 28px 24px;
+    text-align: center;
+  }
+
+  .lock-shield {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #e6f4ee 0%, #d1fae5 100%);
+    border: 1px solid #a7dfc6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 6px 16px rgba(14, 89, 72, 0.12);
+  }
+
+  .deck-lock-org {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #53786a;
+    margin: 0 0 6px;
+  }
+
+  .deck-lock-title {
+    font-size: clamp(21px, 2.4vw, 25px);
+    font-weight: 800;
+    color: #0e5948;
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+
+  .deck-lock-sub {
+    font-size: 14.5px;
+    color: #48685b;
+    margin: 0 0 20px;
+    line-height: 1.6;
+  }
+
+  .deck-lock-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .deck-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  #deckPinInput {
+    width: 100%;
+    padding: 13px 46px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    text-align: center;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  #deckPinInput:focus {
+    border-color: #0e5948;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(14, 89, 72, 0.12);
+  }
+
+  #deckPinInput.input-error {
+    border-color: #dc2626;
+    background: #fef2f2;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+  }
+
+  .deck-eye-btn {
+    position: absolute;
+    inset-inline-end: 10px;
+    border: 0;
+    background: transparent;
+    font-size: 17px;
+    padding: 6px;
+    border-radius: 8px;
+    color: #53786a;
+    line-height: 1;
+  }
+
+  .deck-eye-btn:hover {
+    background: #e6f4ee;
+  }
+
+  .deck-lock-error {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+
+  .deck-lock-submit {
+    width: 100%;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #065f46 0%, #0e5948 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(14, 89, 72, 0.25);
+    transition: transform 150ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+
+  .deck-lock-submit:hover {
+    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(14, 89, 72, 0.3);
+  }
+
+  .deck-lock-submit:active {
+    transform: translateY(0);
+  }
+
+  .deck-lock-note {
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #e4ede7;
+    font-size: 12.5px;
+    color: #60796d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  @keyframes edLockShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  .deck-lock-card.shake {
+    animation: edLockShake 360ms ease;
+  }
+
+  @media (max-width: 480px) {
+    .deck-lock-topbar { padding: 12px 16px; }
+    .lock-logos img { height: 40px; }
+    .deck-lock-body { padding: 20px 18px 18px; }
+  }
+</style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+<body class="deck-locked bg-slate-100 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Executive Presentation Lock Screen (PIN: 2017) -->
+  <div id="deckLockScreen" role="dialog" aria-modal="true" aria-labelledby="deckLockTitle">
+    <div id="deckLockCard" class="deck-lock-card">
+      <div class="deck-lock-topbar">
+        <div id="deckLockLogos" class="lock-logos" aria-hidden="true"></div>
+        <button id="lockLangBtn" type="button" class="lock-lang-btn" onclick="toggleLanguage()">English</button>
+      </div>
+      <div class="deck-lock-body">
+        <div class="lock-shield" aria-hidden="true">🔐</div>
+        <p class="deck-lock-org">
+          <span class="lang-ar">الشؤون الصحية بوزارة الحرس الوطني — القطاع الغربي</span>
+          <span class="lang-en hidden">Ministry of National Guard Health Affairs — Western Sector</span>
+        </p>
+        <h2 id="deckLockTitle" class="deck-lock-title">
+          <span class="lang-ar">عرض محمي — طب الطوارئ الاتصالي</span>
+          <span class="lang-en hidden">Protected Presentation — Virtual Emergency Care</span>
+        </h2>
+        <p class="deck-lock-sub">
+          <span class="lang-ar">أدخل كلمة مرور العرض للوصول إلى الشرائح</span>
+          <span class="lang-en hidden">Enter the presentation password to access the slides</span>
+        </p>
+        <form id="deckLockForm" class="deck-lock-form" onsubmit="submitDeckPin(event)">
+          <div class="deck-input-wrap">
+            <input id="deckPinInput" type="password" inputmode="numeric" maxlength="16" autocomplete="off" dir="ltr" placeholder="••••" aria-label="Presentation Password" />
+            <button id="deckEyeBtn" type="button" class="deck-eye-btn" onclick="toggleDeckPinVisibility()" aria-label="Show or hide password">👁️</button>
+          </div>
+          <p id="deckPinError" class="deck-lock-error hidden">
+            <span class="lang-ar">كلمة مرور العرض غير صحيحة، حاول مرة أخرى.</span>
+            <span class="lang-en hidden">Incorrect presentation password. Please try again.</span>
+          </p>
+          <button type="submit" class="deck-lock-submit">
+            <span class="lang-ar">فتح العرض</span>
+            <span class="lang-en hidden">Unlock Presentation</span>
+          </button>
+        </form>
+        <p class="deck-lock-note">
+          <span aria-hidden="true">🛡️</span>
+          <span class="lang-ar">ملاحظات المتحدث محمية بكلمة مرور مستقلة</span>
+          <span class="lang-en hidden">Presenter notes remain protected by a separate PIN</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Floating Navigation & Master Control Bar -->
   <aside class="ppt-controls fixed top-3 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 backdrop-blur-md text-white px-4 py-2 rounded-2xl shadow-2xl flex items-center gap-2 sm:gap-4 border border-slate-700 select-none">
@@ -1805,6 +2347,8 @@
     let currentSlide = 0;
     const totalSlides = 12;
     let currentLang = 'ar';
+    let isDeckUnlocked = false;
+    const DECK_PIN = '2017';
     let isPresenterNotesOpen = false;
     let isNotesUnlocked = false;
     const NOTES_PIN = '1252';
@@ -1899,10 +2443,14 @@
         el.classList.toggle('hidden', currentLang !== 'en');
       });
 
-      // Update language toggle button label
+      // Update language toggle button labels
       const langBtn = document.getElementById('langToggleBtn');
       if (langBtn) {
         langBtn.textContent = (currentLang === 'ar') ? 'English' : 'العربية';
+      }
+      const lockLangBtn = document.getElementById('lockLangBtn');
+      if (lockLangBtn) {
+        lockLangBtn.textContent = (currentLang === 'ar') ? 'English' : 'العربية';
       }
 
       // Update Prev / Next button labels
@@ -1922,10 +2470,55 @@
         videoInner.style.direction = (currentLang === 'ar') ? 'rtl' : 'ltr';
       }
 
-      updateSlideVisibility('lang');
+      if (isDeckUnlocked) {
+        updateSlideVisibility('lang');
+      }
+    }
+
+    function toggleDeckPinVisibility() {
+      const input = document.getElementById('deckPinInput');
+      if (!input) return;
+      input.type = (input.type === 'password') ? 'text' : 'password';
+      input.focus();
+    }
+
+    function submitDeckPin(e) {
+      e.preventDefault();
+      const input = document.getElementById('deckPinInput');
+      const err = document.getElementById('deckPinError');
+      const card = document.getElementById('deckLockCard');
+      const lockScreen = document.getElementById('deckLockScreen');
+      if (!input) return;
+
+      if (input.value.trim() === DECK_PIN) {
+        isDeckUnlocked = true;
+        input.value = '';
+        input.classList.remove('input-error');
+        if (err) err.classList.add('hidden');
+        document.body.classList.remove('deck-locked');
+        updateSlideVisibility('next');
+        if (lockScreen) {
+          lockScreen.classList.add('lock-leaving');
+          setTimeout(() => {
+            lockScreen.classList.add('hidden');
+            lockScreen.classList.remove('lock-leaving');
+          }, 240);
+        }
+      } else {
+        if (err) err.classList.remove('hidden');
+        input.classList.add('input-error');
+        input.value = '';
+        input.focus();
+        if (card) {
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+        }
+      }
     }
 
     function togglePresenterNotes() {
+      if (!isDeckUnlocked) return;
       const drawer = document.getElementById('presenterNotesDrawer');
       if (!drawer) return;
       if (isPresenterNotesOpen) {
@@ -2022,6 +2615,7 @@
 
     // Keyboard & Touch navigation
     document.addEventListener('keydown', (e) => {
+      if (!isDeckUnlocked) return;
       if (document.querySelector('dialog[open]') || (e.target && e.target.closest('button, a, input, textarea, select'))) return;
       if (e.key === 'ArrowRight') {
         if (currentLang === 'ar') prevSlide(); else nextSlide();
@@ -2049,6 +2643,7 @@
       touchStartX = e.changedTouches[0].screenX;
     }, false);
     document.addEventListener('touchend', (e) => {
+      if (!isDeckUnlocked) return;
       touchEndX = e.changedTouches[0].screenX;
       if (touchEndX < touchStartX - 50) {
         if (currentLang === 'ar') prevSlide(); else nextSlide();
@@ -2060,7 +2655,19 @@
 
     // Initial setup on DOM ready
     window.addEventListener('DOMContentLoaded', () => {
-      updateSlideVisibility();
+      const lockLogos = document.getElementById('deckLockLogos');
+      const coverLogos = document.querySelector('#slide-1 .lang-ar .official-logos');
+      if (lockLogos && coverLogos) {
+        coverLogos.querySelectorAll('img').forEach(img => {
+          const clone = img.cloneNode(true);
+          clone.removeAttribute('style');
+          lockLogos.appendChild(clone);
+        });
+      }
+      const deckInput = document.getElementById('deckPinInput');
+      if (deckInput && !isDeckUnlocked) {
+        setTimeout(() => deckInput.focus(), 60);
+      }
     });
 
   </script>
@@ -2072,7 +2679,7 @@
 .request-video figcaption{font-size:.85rem;line-height:1.7;color:#52655d;text-align:center}
 #slide-3 .slide-card{display:flex;flex-direction:row;align-items:center;gap:2rem}
 #slide-3 .slide-card>.lang-ar,#slide-3 .slide-card>.lang-en{flex:1 1 0;min-width:0}
-@media(max-width:860px){#slide-3 .slide-card{flex-direction:column;gap:1rem}.request-video video{max-height:32vh}}
+@media(max-width:800px){#slide-3 .slide-card{flex-direction:column;gap:1rem}.request-video video{max-height:32vh}}
 
 </style>
 <dialog id="official-video-dialog" aria-labelledby="official-video-title"><div class="official-video-inner"><div class="official-video-head"><h2 id="official-video-title"><span class="lang-ar">فيديوهات رسمية عن الطب الاتصالي</span><span class="lang-en hidden">Official telehealth videos</span></h2><button type="button" class="official-video-close" onclick="document.getElementById('official-video-dialog').close()" aria-label="Close">×</button></div><div class="official-video-tabs"><button type="button" onclick="selectOfficialVideo(0)" aria-pressed="true"><span class="lang-ar">مركز الطب الاتصالي</span><span class="lang-en hidden">Telehealth center</span></button><button type="button" onclick="selectOfficialVideo(1)" aria-pressed="false"><span class="lang-ar">برنامج الطب الاتصالي</span><span class="lang-en hidden">Telehealth program</span></button><button type="button" onclick="selectOfficialVideo(2)" aria-pressed="false"><span class="lang-ar">الخدمة للحجاج</span><span class="lang-en hidden">Care for pilgrims</span></button></div><div id="official-video-player" class="official-video-player"></div><p class="official-video-note"><span class="lang-ar">المصدر: الحسابات الرسمية لوزارة الحرس الوطني والشؤون الصحية. يتطلب تشغيل الفيديو الاتصال بالإنترنت. </span><span class="lang-en hidden">Source: official Ministry and Health Affairs accounts. Internet access is required. </span><a id="official-video-link" target="_blank" rel="noopener noreferrer"><span class="lang-ar">فتح المنشور في X</span><span class="lang-en hidden">Open post on X</span></a></p></div></dialog>
